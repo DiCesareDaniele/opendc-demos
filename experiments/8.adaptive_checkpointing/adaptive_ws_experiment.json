@@ -48,12 +48,6 @@
             "type": "adaptive",
             "model": "young",
             "duration": "2 min",
-            "windowSize": "20 minutes"
-        },
-        {
-            "type": "adaptive",
-            "model": "young",
-            "duration": "2 min",
             "windowSize": "1 hour"
         },
         {
@@ -61,6 +55,12 @@
             "model": "young",
             "duration": "2 min",
             "windowSize": "6 hours"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "12 hours"
         },
         {
             "type": "adaptive",

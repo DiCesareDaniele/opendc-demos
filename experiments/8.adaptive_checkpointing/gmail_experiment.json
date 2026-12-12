@@ -1,0 +1,66 @@
+{
+    "name": "8.gmail",
+    "topologies": [
+        {
+            "importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "failure_traces/Facebook_user_reported.parquet"
+            }
+        }
+
+    ],
+    "checkpointModels": [
+        {
+            "type": "static",
+            "interval": "15 minutes",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "static",
+            "interval": "1 hour",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "static",
+            "interval": "6 hours",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "6 hours"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "12 hours"
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": ["host", "powerSource", "service", "task"]
+        }
+    ]
+}
