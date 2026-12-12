@@ -1,0 +1,50 @@
+{
+    "name": "8.no_failure",
+    "topologies": [
+        {
+            "importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        { "type": "none" }
+    ],
+    "checkpointModels": [
+        { "type": "none" },
+        {
+            "type": "static",
+            "interval": "1 hour",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "static",
+            "interval": "6 hours",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "24 hours",
+            "priorMtbf": "30 hours",
+            "maxInterval": "31 days"
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": ["host", "powerSource", "service", "task"]
+        }
+    ]
+}

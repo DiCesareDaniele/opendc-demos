@@ -1,0 +1,58 @@
+{
+    "name": "8.weibull",
+    "topologies": [
+        {
+            "importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        {
+            "type": "custom",
+            "interArrival": { "type": "weibull", "alpha": 0.75, "beta": 0.05 },
+            "duration":     { "type": "constant", "value": 0.01 },
+            "hostFraction": { "type": "constant", "value": 0.05 }
+        }
+    ],
+    "checkpointModels": [
+        {
+            "type": "static",
+            "interval": "15 minutes",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "static",
+            "interval": "1 hour",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "1 hour"
+        },
+        {
+            "type": "adaptive",
+            "model": "daly",
+            "duration": "2 min",
+            "windowSize": "6 hours"
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": ["host", "powerSource", "service", "task"]
+        }
+    ]
+}

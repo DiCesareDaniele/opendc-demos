@@ -1,0 +1,79 @@
+{
+    "name": "8.adaptive_ws",
+    "topologies": [
+        {
+            "importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        {
+            "type": "phased",
+            "repeat": true,
+            "phases": [
+                {
+                    "duration": "48 hours",
+                    "failures": {
+                        "interArrival": { "type": "exponential", "mean": 1.0 },
+                        "duration":     { "type": "constant", "value": 0.1 },
+                        "hostFraction": { "type": "constant", "value": 0.25 }
+                    }
+                },
+                {
+                    "duration": "12 hours",
+                    "failures": {
+                        "interArrival": { "type": "exponential", "mean": 0.1 },
+                        "duration":     { "type": "constant", "value": 0.01 },
+                        "hostFraction": { "type": "constant", "value": 0.25 }
+                    }
+                }
+            ]
+        }
+    ],
+    "checkpointModels": [
+        {
+            "type": "static",
+            "interval": "20 minutes",
+            "duration": "2 min"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "20 minutes"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "1 hour"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "6 hours"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "1 day"
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": ["host", "powerSource", "service", "task"]
+        }
+    ]
+}
