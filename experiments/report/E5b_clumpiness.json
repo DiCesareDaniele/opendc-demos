@@ -1,0 +1,43 @@
+{
+    "name": "report.E5b_clumpiness",
+    "runs": 5,
+    "maxNumFailures": [100],
+    "topologies": [{"importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"}],
+    "workloads": [{"type": "trace", "source": {"type": "named", "name": "workload_traces/surf_month"}}],
+    "failureModels": [
+        {
+            "type": "custom",
+            "interArrival": {"type": "exponential", "mean": 0.2},
+            "duration": {"type": "constant", "value": 0.1},
+            "hostFraction": {"type": "constant", "value": 0.05}
+        },
+        {
+            "type": "custom",
+            "interArrival": {"type": "exponential", "mean": 1.4},
+            "duration": {"type": "constant", "value": 0.1},
+            "hostFraction": {"type": "constant", "value": 0.25}
+        },
+        {
+            "type": "custom",
+            "interArrival": {"type": "exponential", "mean": 2.9},
+            "duration": {"type": "constant", "value": 0.1},
+            "hostFraction": {"type": "constant", "value": 0.5}
+        },
+        {
+            "type": "custom",
+            "interArrival": {"type": "exponential", "mean": 5.9},
+            "duration": {"type": "constant", "value": 0.1},
+            "hostFraction": {"type": "constant", "value": 1.0}
+        }
+    ],
+    "checkpointModels": [
+        {"type": "static", "interval": "25 minutes", "duration": "2 min"},
+        {"type": "static", "interval": "38 minutes", "duration": "2 min"},
+        {"type": "static", "interval": "1 hour", "duration": "2 min"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "6 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "48 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "7 days"}
+    ],
+    "exportModels": [{"exportInterval": "1h", "printFrequency": 24, "filesToExport": ["task", "service"]}]
+}

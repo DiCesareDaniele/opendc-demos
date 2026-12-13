@@ -1,0 +1,46 @@
+{
+    "name": "report.E3c_storm",
+    "runs": 5,
+    "maxNumFailures": [100],
+    "topologies": [{"importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"}],
+    "workloads": [{"type": "trace", "source": {"type": "named", "name": "workload_traces/surf_month"}}],
+    "failureModels": [
+        {
+            "type": "phased",
+            "repeat": true,
+            "phases": [
+                {
+                    "duration": "72 hours",
+                    "failures": {
+                        "interArrival": {"type": "exponential", "mean": 48.0},
+                        "duration": {"type": "constant", "value": 0.25},
+                        "hostFraction": {"type": "constant", "value": 0.25}
+                    }
+                },
+                {
+                    "duration": "6 hours",
+                    "failures": {
+                        "interArrival": {"type": "exponential", "mean": 0.25},
+                        "duration": {"type": "constant", "value": 0.25},
+                        "hostFraction": {"type": "constant", "value": 0.25}
+                    }
+                }
+            ]
+        }
+    ],
+    "checkpointModels": [
+        {"type": "static", "interval": "30 minutes", "duration": "2 min"},
+        {"type": "static", "interval": "1 hour", "duration": "2 min"},
+        {"type": "static", "interval": "90 minutes", "duration": "2 min"},
+        {"type": "static", "interval": "2 hours", "duration": "2 min"},
+        {"type": "static", "interval": "3 hours", "duration": "2 min"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "1 hour"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "3 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "6 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "48 hours"},
+        {"type": "adaptive", "model": "daly", "duration": "2 min", "windowSize": "12 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "maxInterval": "1 hour"}
+    ],
+    "exportModels": [{"exportInterval": "1h", "printFrequency": 24, "filesToExport": ["task", "service"]}]
+}

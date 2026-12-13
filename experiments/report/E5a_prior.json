@@ -1,0 +1,39 @@
+{
+    "name": "report.E5a_prior",
+    "runs": 5,
+    "maxNumFailures": [100],
+    "topologies": [{"importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"}],
+    "workloads": [{"type": "trace", "source": {"type": "named", "name": "workload_traces/surf_month"}}],
+    "failureModels": [
+        {"type": "trace", "source": {"type": "named", "name": "failure_traces/Facebook_user_reported.parquet"}},
+        {
+            "type": "phased",
+            "repeat": true,
+            "phases": [
+                {
+                    "duration": "7 days",
+                    "failures": {
+                        "interArrival": {"type": "exponential", "mean": 3.0},
+                        "duration": {"type": "constant", "value": 0.1},
+                        "hostFraction": {"type": "constant", "value": 0.25}
+                    }
+                },
+                {
+                    "duration": "7 days",
+                    "failures": {
+                        "interArrival": {"type": "exponential", "mean": 0.1},
+                        "duration": {"type": "constant", "value": 0.01},
+                        "hostFraction": {"type": "constant", "value": 0.25}
+                    }
+                }
+            ]
+        }
+    ],
+    "checkpointModels": [
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "priorMtbf": "1 hour"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "priorMtbf": "6 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "priorMtbf": "24 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "priorMtbf": "168 hours"}
+    ],
+    "exportModels": [{"exportInterval": "1h", "printFrequency": 24, "filesToExport": ["task", "service"]}]
+}

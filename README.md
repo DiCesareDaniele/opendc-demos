@@ -62,3 +62,14 @@ To set this up:
 5. Open one of the demo notebooks (e.g. `1.first_experiment.ipynb`) and, when prompted to select a Python interpreter, choose the `.venv_opendc` environment you just created.
 
 You are now ready to run the demos.
+
+## Adaptive checkpointing experiments
+
+- `8.adaptive_checkpointing.ipynb`: the demo, one seed per experiment (files in `experiments/8.adaptive_checkpointing/`).
+- `report_experiments.ipynb`: every experiment of the report, 5 seeds each (files in `experiments/report/`). It uses `adaptive_analysis.py`, which:
+  - checks each JSON for what OpenDC would silently ignore or merge (unknown keys, entries that are equal once defaults are filled in, windows above 7 days);
+  - runs OpenDC with `--strict`, deletes stale output first, and stops with the end of the log if a run fails;
+  - takes the labels from the JSON, so they always match the scenario ids;
+  - averages over seeds and scores every policy on the tasks that completed under all policies.
+
+Set `RUN = True` in the notebook to simulate. Run from the repository root.

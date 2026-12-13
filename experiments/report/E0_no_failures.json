@@ -1,0 +1,14 @@
+{
+    "name": "report.E0_no_failures",
+    "runs": 1,
+    "topologies": [{"importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"}],
+    "workloads": [{"type": "trace", "source": {"type": "named", "name": "workload_traces/surf_month"}}],
+    "failureModels": [{"type": "none"}],
+    "checkpointModels": [
+        {"type": "none"},
+        {"type": "static", "interval": "21 minutes", "duration": "2 min"},
+        {"type": "static", "interval": "1 hour", "duration": "2 min"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours"}
+    ],
+    "exportModels": [{"exportInterval": "1h", "printFrequency": 24, "filesToExport": ["task", "service"]}]
+}
