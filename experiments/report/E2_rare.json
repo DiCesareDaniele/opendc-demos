@@ -1,0 +1,30 @@
+{
+    "name": "report.E2_rare",
+    "runs": 5,
+    "maxNumFailures": [100],
+    "topologies": [{"importFrom": "topologies/8.adaptive_checkpointing/surfsara.json"}],
+    "workloads": [{"type": "trace", "source": {"type": "named", "name": "workload_traces/surf_month"}}],
+    "failureModels": [
+        {
+            "type": "custom",
+            "interArrival": {"type": "exponential", "mean": 36.0},
+            "duration": {"type": "constant", "value": 0.25},
+            "hostFraction": {"type": "constant", "value": 0.25}
+        }
+    ],
+    "checkpointModels": [
+        {"type": "static", "interval": "1 hour", "duration": "2 min"},
+        {"type": "static", "interval": "2 hours", "duration": "2 min"},
+        {"type": "static", "interval": "3 hours", "duration": "2 min"},
+        {"type": "static", "interval": "4 hours", "duration": "2 min"},
+        {"type": "static", "interval": "6 hours", "duration": "2 min"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "6 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "24 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "48 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "7 days"},
+        {"type": "adaptive", "model": "daly", "duration": "2 min", "windowSize": "12 hours"},
+        {"type": "adaptive", "model": "young", "duration": "2 min", "windowSize": "12 hours", "maxInterval": "1 hour"}
+    ],
+    "exportModels": [{"exportInterval": "1h", "printFrequency": 24, "filesToExport": ["task", "service"]}]
+}
