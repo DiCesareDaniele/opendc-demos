@@ -43,7 +43,7 @@
         },
         {
             "type": "adaptive",
-            "model": "daly",
+            "model": "young",
             "duration": "2 min",
             "windowSize": "6 hours"
         }

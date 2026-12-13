@@ -20,15 +20,15 @@
             "repeat": true,
             "phases": [
                 {
-                    "duration": "48 hours",
+                    "duration": "7 days",
                     "failures": {
-                        "interArrival": { "type": "exponential", "mean": 1.0 },
+                        "interArrival": { "type": "exponential", "mean": 3.0 },
                         "duration":     { "type": "constant", "value": 0.1 },
                         "hostFraction": { "type": "constant", "value": 0.25 }
                     }
                 },
                 {
-                    "duration": "12 hours",
+                    "duration": "7 day",
                     "failures": {
                         "interArrival": { "type": "exponential", "mean": 0.1 },
                         "duration":     { "type": "constant", "value": 0.01 },
@@ -41,7 +41,12 @@
     "checkpointModels": [
         {
             "type": "static",
-            "interval": "20 minutes",
+            "interval": "15 minutes",
+            "duration": "2 min"
+        },
+        {
+            "type": "static",
+            "interval": "30 min",
             "duration": "2 min"
         },
         {
