@@ -59,12 +59,6 @@
             "type": "adaptive",
             "model": "young",
             "duration": "2 min",
-            "windowSize": "6 hours"
-        },
-        {
-            "type": "adaptive",
-            "model": "young",
-            "duration": "2 min",
             "windowSize": "12 hours"
         },
         {
@@ -72,6 +66,12 @@
             "model": "young",
             "duration": "2 min",
             "windowSize": "1 day"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "2 days"
         }
     ],
     "exportModels": [

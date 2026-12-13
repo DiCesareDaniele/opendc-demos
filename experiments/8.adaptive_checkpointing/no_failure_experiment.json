@@ -35,8 +35,8 @@
             "type": "adaptive",
             "model": "young",
             "duration": "2 min",
-            "windowSize": "24 hours",
-            "priorMtbf": "30 hours",
+            "windowSize": "2 days",
+            "priorMtbf": "2 days",
             "maxInterval": "31 days"
         }
     ],

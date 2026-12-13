@@ -17,15 +17,15 @@
     "failureModels": [
         {
             "type": "custom",
-            "interArrival": { "type": "weibull", "alpha": 0.75, "beta": 0.05 },
-            "duration":     { "type": "constant", "value": 0.01 },
-            "hostFraction": { "type": "constant", "value": 0.05 }
+            "interArrival": {"type": "weibull", "alpha": 0.75, "beta": 1.678 },
+            "duration": {"type": "constant", "value": 0.25 },
+            "hostFraction": {"type": "constant", "value": 0.5 }
         }
     ],
     "checkpointModels": [
         {
             "type": "static",
-            "interval": "15 minutes",
+            "interval": "30 minutes",
             "duration": "2 min",
             "intervalScaling": 1
         },
@@ -46,6 +46,18 @@
             "model": "young",
             "duration": "2 min",
             "windowSize": "6 hours"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "1 day"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "duration": "2 min",
+            "windowSize": "2 days"
         }
     ],
     "exportModels": [
